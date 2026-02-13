@@ -1,0 +1,77 @@
+views:
+  - name: "知識庫（概念）"
+    type: table
+    filter:
+      - field: folder
+        op: starts_with
+        value: "40_知識庫"
+    group_by: area
+    sort:
+      - field: file.name
+        order: asc
+    columns:
+      - field: file.name
+        label: "概念"
+        width: 250
+      - field: area
+        label: "領域"
+        width: 150
+      - field: tags
+        label: "標籤"
+        width: 200
+      - field: created
+        label: "建立日期"
+        width: 120
+
+  - name: "研究（參考）"
+    type: table
+    filter:
+      - field: folder
+        op: starts_with
+        value: "30_研究"
+    group_by: area
+    sort:
+      - field: created
+        order: desc
+    columns:
+      - field: file.name
+        label: "研究主題"
+        width: 250
+      - field: area
+        label: "領域"
+        width: 150
+      - field: tags
+        label: "標籤"
+        width: 200
+      - field: created
+        label: "建立日期"
+        width: 120
+
+  - name: "全部知識"
+    type: table
+    filter:
+      - field: ""
+        op: or
+        value:
+          - field: folder
+            op: starts_with
+            value: "40_知識庫"
+          - field: folder
+            op: starts_with
+            value: "30_研究"
+    sort:
+      - field: created
+        order: desc
+    columns:
+      - field: file.name
+        label: "名稱"
+        width: 250
+      - field: file.folder
+        label: "位置"
+        width: 200
+      - field: area
+        label: "領域"
+        width: 150
+      - field: created
+        label: "建立日期"
+        width: 120

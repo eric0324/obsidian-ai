@@ -1,0 +1,65 @@
+filter:
+  - field: ""
+    op: or
+    value:
+      - field: folder
+        op: equals
+        value: "20_專案"
+      - field: type
+        op: equals
+        value: project
+
+views:
+  - name: "活躍專案"
+    type: table
+    filter:
+      - field: status
+        op: equals
+        value: active
+    group_by: priority
+    sort:
+      - field: due
+        order: asc
+    columns:
+      - field: file.name
+        label: "專案"
+        width: 250
+      - field: status
+        label: "狀態"
+        width: 100
+      - field: priority
+        label: "優先級"
+        width: 100
+      - field: area
+        label: "領域"
+        width: 150
+      - field: due
+        label: "截止日"
+        width: 120
+
+  - name: "收件匣"
+    type: table
+    filter:
+      - field: folder
+        op: equals
+        value: "00_收件匣"
+      - field: status
+        op: equals
+        value: captured
+    group_by: priority
+    sort:
+      - field: created
+        order: desc
+    columns:
+      - field: file.name
+        label: "項目"
+        width: 250
+      - field: topic
+        label: "主題"
+        width: 150
+      - field: priority
+        label: "優先級"
+        width: 100
+      - field: created
+        label: "建立日期"
+        width: 120

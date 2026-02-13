@@ -1,0 +1,69 @@
+views:
+  - name: "暫停中"
+    type: table
+    filter:
+      - field: type
+        op: equals
+        value: project
+      - field: status
+        op: equals
+        value: on-hold
+    sort:
+      - field: file.name
+        order: asc
+    columns:
+      - field: file.name
+        label: "專案"
+        width: 250
+      - field: area
+        label: "領域"
+        width: 150
+      - field: priority
+        label: "優先級"
+        width: 100
+
+  - name: "已完成專案"
+    type: table
+    filter:
+      - field: type
+        op: equals
+        value: project
+      - field: status
+        op: equals
+        value: done
+    sort:
+      - field: file.name
+        order: asc
+    columns:
+      - field: file.name
+        label: "專案"
+        width: 250
+      - field: area
+        label: "領域"
+        width: 150
+      - field: due
+        label: "截止日"
+        width: 120
+
+  - name: "已處理收件匣"
+    type: table
+    filter:
+      - field: type
+        op: equals
+        value: inbox
+      - field: status
+        op: equals
+        value: processed
+    sort:
+      - field: created
+        order: desc
+    columns:
+      - field: file.name
+        label: "項目"
+        width: 250
+      - field: topic
+        label: "主題"
+        width: 150
+      - field: created
+        label: "建立日期"
+        width: 120
